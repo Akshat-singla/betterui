@@ -29,6 +29,47 @@ body {
 }
 button { font: inherit; color: inherit; }
 
+/* ---------- BetterTab tabs ---------- */
+.tab-strip {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 30;
+  height: 42px; display: flex; align-items: flex-end; gap: 8px;
+  padding: 5px 12px 0;
+  background: rgba(10, 18, 24, .92);
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  backdrop-filter: blur(18px) saturate(140%);
+}
+.tab-list {
+  display: flex; align-items: flex-end; gap: 4px; flex: 1; min-width: 0;
+  overflow-x: auto; scrollbar-width: none;
+}
+.tab-list::-webkit-scrollbar { display: none; }
+.tab-item {
+  display: flex; align-items: center; gap: 4px; flex: none; min-width: 0;
+  width: min(220px, 30vw); height: 34px; padding: 0 6px 0 11px;
+  border: 1px solid transparent; border-bottom: 0; border-radius: 11px 11px 0 0;
+  color: rgba(255,255,255,.72); background: rgba(255,255,255,.06);
+}
+.tab-item[aria-selected="true"] {
+  color: #fff; background: rgba(255,255,255,.14);
+  border-color: rgba(255,255,255,.12);
+}
+.tab-select {
+  flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer;
+  font-size: 13px;
+}
+.tab-close {
+  flex: none; width: 22px; height: 22px; padding: 0; border: 0; border-radius: 50%;
+  background: transparent; color: inherit; cursor: pointer; line-height: 1;
+}
+.tab-close:hover { background: rgba(255,255,255,.14); }
+.tab-new {
+  flex: none; width: 30px; height: 29px; margin-bottom: 2px; padding: 0;
+  border: 0; border-radius: 8px; background: transparent; color: rgba(255,255,255,.8);
+  cursor: pointer; font-size: 22px; line-height: 1;
+}
+.tab-new:hover { background: rgba(255,255,255,.12); color: #fff; }
+
 /* ---------- wallpaper layers ---------- */
 .wall {
   position: fixed; inset: 0;
@@ -56,7 +97,7 @@ body.night .night-shade { opacity: 1; }
 
 /* ---------- clock ---------- */
 .time {
-  position: fixed; left: 0; right: 0; top: var(--clock-top, 14vh); z-index: 1;
+  position: fixed; left: 0; right: 0; top: calc(var(--clock-top, 14vh) + 42px); z-index: 1;
   display: flex; flex-direction: column; align-items: center;
   pointer-events: none;
   animation: rise 1.4s var(--ease) both;
@@ -107,7 +148,7 @@ body.clock-out .time > * { opacity: 0; translate: 0 12px; transition-duration: .
 
 /* small clock: in the top bar's row, centred on the mode switch */
 body.clock-mini .time {
-  top: 22px; height: 44px; z-index: 5;
+  top: 64px; height: 44px; z-index: 5;
   flex-direction: row; justify-content: center; align-items: center; gap: 7.5px;
   animation: mini-in .5s var(--ease) both;
 }
@@ -130,7 +171,7 @@ body.clock-mini .date::before {
 
 /* ---------- top bar ---------- */
 .topbar {
-  position: fixed; top: 0; left: 0; right: 0; z-index: 5;
+  position: fixed; top: 42px; left: 0; right: 0; z-index: 5;
   display: flex; justify-content: space-between; align-items: center;
   padding: 22px 26px;
 }

@@ -9,6 +9,7 @@ import { buildSettings } from './settings-ui.js';
 import { uiConfirm, uiAlert } from './ui-dialog.js';
 import { createWidgetLayer, WIDGET_TYPES } from './widgets.js';
 import { createSearch, ENGINES } from './search.js';
+import { createSearchTabs } from './search-tabs.js';
 import { flip, exit, measure, play, reducedMotion } from './motion.js';
 import { openNotes, NOTES_ICON } from './notes.js';
 import { setClock24 } from './timefmt.js';
@@ -39,6 +40,7 @@ const DEFAULT_SETTINGS = {
   widgetsShown: true,      // top-right button shows / hides widgets
   searchOn: true,          // search bar above the bar / Keep watching
   searchEngine: 'google',  // last service used in the search bar
+  searchNewTab: true,      // keep BetterTab open while searching
   watchOn: true,           // Keep watching row; off gives widgets more room
   watchInWork: false,      // Keep watching also in Work mode
   continueWatching: true, // Keep watching: Prime Video
@@ -1516,7 +1518,8 @@ const SETTINGS = [
         get: () => state.settings.searchApps !== false, set: (v) => { state.settings.searchApps = v; save(); }, onChange: () => searchUI.refresh(),
       },
       {
-        type: 'segment', label: 'Open in', advanced: true, when: () => searchShown(),
+        type: 'segment', label: 'Open in', when: () => searchShown(),
+        hint: 'Searches and app links open in a new tab, keeping BetterTab open.',
         options: [{ value: false, label: 'Same tab' }, { value: true, label: 'New tab' }],
         get: () => !!state.settings.searchNewTab, set: (v) => { state.settings.searchNewTab = v; save(); },
       },
@@ -2634,6 +2637,11 @@ const searchUI = createSearch({
     anywhere: state?.settings?.searchAnywhere !== false,
     hints: state?.settings?.searchHints !== false,
   }),
+});
+createSearchTabs({
+  root: $('#tabList'),
+  addButton: $('#tabNew'),
+  search: searchUI,
 });
 function applySearchOn() {
   const hide = !searchShown(); // per mode

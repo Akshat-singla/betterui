@@ -189,7 +189,7 @@ export function createSearch({ root, getApps, iconFor, getEngine, setEngine, get
 
   /* ---------- go ---------- */
   function go(url, newTab = getOptions().newTab) {
-    if (newTab) { window.open(url, '_blank', 'noopener'); close(true); input.blur(); } else location.assign(url);
+    if (newTab) { window.open(url, '_blank', 'noopener'); input.blur(); } else location.assign(url);
   }
   async function search(newTab = getOptions().newTab) {
     const q = input.value.trim();
@@ -249,5 +249,16 @@ export function createSearch({ root, getApps, iconFor, getEngine, setEngine, get
   });
 
   paintEngine();
-  return { refresh: () => { paintEngine(); if (root.classList.contains('open')) update(); } };
+  return {
+    refresh: () => { paintEngine(); if (root.classList.contains('open')) update(); },
+    getDraft: () => input.value,
+    setDraft: (value) => {
+      input.value = value;
+      if (value.trim()) {
+        open();
+        update();
+      } else close(true);
+    },
+    focus: () => input.focus(),
+  };
 }
