@@ -32,11 +32,16 @@ button { font: inherit; color: inherit; }
 /* ---------- BetterTab tabs ---------- */
 .tab-strip {
   position: fixed; top: 0; left: 0; right: 0; z-index: 30;
-  height: 42px; display: flex; align-items: flex-end; gap: 8px;
-  padding: 5px 12px 0;
+  height: 46px; display: flex; align-items: flex-end; gap: 8px;
+  padding: 5px 12px 4px;
   background: rgba(10, 18, 24, .92);
   border-bottom: 1px solid rgba(255,255,255,.1);
   backdrop-filter: blur(18px) saturate(140%);
+  transform: translateY(-100%);
+  transition: transform .42s var(--ease);
+}
+body.tab-strip-visible .tab-strip, .tab-strip:focus-within {
+  transform: translateY(0);
 }
 .tab-list {
   display: flex; align-items: flex-end; gap: 4px; flex: 1; min-width: 0;
@@ -46,7 +51,7 @@ button { font: inherit; color: inherit; }
 .tab-item {
   display: flex; align-items: center; gap: 4px; flex: none; min-width: 0;
   width: min(220px, 30vw); height: 34px; padding: 0 6px 0 11px;
-  border: 1px solid transparent; border-bottom: 0; border-radius: 11px 11px 0 0;
+  border: 1px solid transparent; border-radius: 999px;
   color: rgba(255,255,255,.72); background: rgba(255,255,255,.06);
 }
 .tab-item[aria-selected="true"] {
@@ -97,7 +102,7 @@ body.night .night-shade { opacity: 1; }
 
 /* ---------- clock ---------- */
 .time {
-  position: fixed; left: 0; right: 0; top: calc(var(--clock-top, 14vh) + 42px); z-index: 1;
+  position: fixed; left: 0; right: 0; top: calc(var(--clock-top, 14vh) + 46px); z-index: 1;
   display: flex; flex-direction: column; align-items: center;
   pointer-events: none;
   animation: rise 1.4s var(--ease) both;
@@ -171,13 +176,17 @@ body.clock-mini .date::before {
 
 /* ---------- top bar ---------- */
 .topbar {
-  position: fixed; top: 42px; left: 0; right: 0; z-index: 5;
+  position: fixed; top: 8px; left: 0; right: 0; z-index: 5;
   display: flex; justify-content: space-between; align-items: center;
-  padding: 22px 26px;
+  padding: 14px 20px;
+  transition: top .42s var(--ease);
+}
+body.tab-strip-visible .topbar {
+  top: 46px;
 }
 .profiles {
   position: relative;
-  display: inline-flex; gap: 2px; padding: 3px;
+  display: inline-flex; gap: 2px; padding: 2px;
   border-radius: 999px;
   background: var(--glass);
   border: 1px solid var(--stroke);
@@ -186,7 +195,7 @@ body.clock-mini .date::before {
 .profiles button {
   display: inline-flex; align-items: center; gap: 6px;
   border: 0; background: transparent; cursor: pointer;
-  padding: 6px 14px; border-radius: 999px;
+  padding: 5px 12px; border-radius: 999px;
   font-size: 13.5px; font-weight: 600; color: rgba(255,255,255,.78);
   transition: background .25s var(--ease), color .25s;
 }
@@ -203,7 +212,7 @@ body.clock-mini .date::before {
 }
 .profiles.no-anim .pill-thumb { transition: none; }
 .round-btn {
-  width: 44px; height: 44px; border-radius: 50%; cursor: pointer;
+  width: 38px; height: 38px; border-radius: 50%; cursor: pointer;
   display: grid; place-items: center;
   border: 1px solid var(--stroke);
   background: var(--glass);
@@ -211,6 +220,7 @@ body.clock-mini .date::before {
   color: rgba(255,255,255,.9);
   transition: background .2s, transform .2s var(--ease);
 }
+.round-btn svg { width: 17px; height: 17px; }
 .round-btn:hover { background: rgba(255,255,255,.16); transform: scale(1.05); }
 .round-btn[aria-pressed="true"] { background: #fff; color: #0f1d21; }
 
@@ -2126,7 +2136,7 @@ body.tb-compact .profiles.open { z-index: 8; background: rgba(8, 12, 14, .62); a
 @keyframes tb-open { from { opacity: .6; transform: scale(.92); } }
 body.tb-no-night #nightBtn, body.tb-no-widgets #widgetsBtn { display: none; }
 body.clock-mini.tb-no-date .date { display: none; }
-body.clock-mini.tb-clock-right .time { justify-content: flex-end; padding-right: 26px; }
+body.clock-mini.tb-clock-right .time { justify-content: flex-end; padding-right: 20px; }
 
 /* ============================ World clock ============================ */
 /* One city: big time with a day line and a red "now" marker. Two or more: a stack of rows. */

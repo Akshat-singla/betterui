@@ -412,7 +412,7 @@ function fitTopbar() {
   if (!state || !time) return;
   nav.classList.remove('open');
   body.classList.remove(...TB_CLASSES);
-  const W = innerWidth, pad = 26, room = 16, btn = 44, btnGap = 10;
+  const W = innerWidth, pad = 20, room = 16, btn = 38, btnGap = 10;
   const mini = body.classList.contains('clock-mini');
   const navOn = !nav.hidden;
   const fullNav = navOn ? nav.offsetWidth : 0;
@@ -444,6 +444,30 @@ function fitTopbar() {
   moveThumb(false);
 }
 addEventListener('resize', () => fitTopbar());
+const tabStrip = $('.tab-strip');
+let tabStripHideTimer;
+const revealTabStrip = () => {
+  clearTimeout(tabStripHideTimer);
+  document.body.classList.add('tab-strip-visible');
+};
+const scheduleTabStripHide = () => {
+  clearTimeout(tabStripHideTimer);
+  tabStripHideTimer = setTimeout(() => {
+    if (!tabStrip.matches(':hover')) document.body.classList.remove('tab-strip-visible');
+  }, 450);
+};
+document.addEventListener('pointermove', (e) => {
+  if (e.pointerType === 'touch') return;
+  if (e.clientY <= 12 || tabStrip.matches(':hover')) revealTabStrip();
+  else scheduleTabStripHide();
+});
+document.addEventListener('pointerleave', scheduleTabStripHide);
+tabStrip.addEventListener('focusin', revealTabStrip);
+tabStrip.addEventListener('focusout', scheduleTabStripHide);
+window.addEventListener('blur', () => {
+  clearTimeout(tabStripHideTimer);
+  document.body.classList.remove('tab-strip-visible');
+});
 document.addEventListener('pointerdown', (e) => {
   const nav = $('#profiles');
   if (nav.classList.contains('open') && !nav.contains(e.target)) nav.classList.remove('open');
@@ -1893,7 +1917,7 @@ function renderModeList() {
 // cut to the mask's shape (white = in front of the clock).
 const BUILTINS = {
   builtin: { name: 'Mountains', bg: 'assets/wallpaper.jpg', fg: 'assets/wallpaper-fg.webp', thumb: 'assets/wallpaper-thumb.jpg' },
-  dusk: { name: 'Dusk', bg: 'assets/wallpaper-dusk.jpg', fg: 'assets/wallpaper-dusk-fg.webp', thumb: 'assets/wallpaper-dusk-thumb.jpg', clockTop: 20, clockFade: 30 },
+  dusk: { name: 'Dusk', bg: 'assets/wallpaper-dusk.jpg', fg: 'assets/wallpaper-dusk-fg.webp', thumb: 'assets/wallpaper-dusk-thumb.jpg', clockTop: 14, clockFade: 30 },
   glen: { name: 'Glen', bg: 'assets/wallpaper-glen.jpg', fg: 'assets/wallpaper-glen-fg.webp', thumb: 'assets/wallpaper-glen-thumb.jpg', clockTop: 13.5, clockFade: 20 },
   mist: { name: 'Mist', bg: 'assets/wallpaper-mist.jpg', fg: 'assets/wallpaper-mist-fg.webp', thumb: 'assets/wallpaper-mist-thumb.jpg', clockTop: 10, clockFade: 20 },
 };
